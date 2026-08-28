@@ -1,5 +1,7 @@
 node_modules/
 dist/
+!firefox-dist/dist/
+!firefox-dist/dist/**
 *.log
 .env
 .agents/
