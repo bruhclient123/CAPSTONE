@@ -1,0 +1,72 @@
+.phishguard-banner {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border: 1px solid transparent;
+}
+
+.phishguard-loading {
+  background: #f0f2f5;
+  border-color: #8c959f;
+  color: #424a53;
+  font-style: italic;
+}
+
+.phishguard-safe {
+  background: #dafbe1;
+  border-color: #1a7f37;
+  color: #116329;
+}
+
+.phishguard-suspicious {
+  background: #fff8c5;
+  border-color: #9a6700;
+  color: #7d5700;
+}
+
+.phishguard-dangerous {
+  background: #ffebe9;
+  border-color: #cf222e;
+  color: #a40e26;
+}
+
+.phishguard-error {
+  background: #f0f2f5;
+  border-color: #8c959f;
+  color: #57606a;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.phishguard-header {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.phishguard-explanation {
+  font-weight: 600;
+}
+
+/* Per-link risk highlighting, colored by the AI's verdict for that link. */
+.phishguard-link-safe {
+  background-color: #dafbe1 !important;
+  border-bottom: 2px solid #1a7f37 !important;
+  border-radius: 2px;
+}
+
+.phishguard-link-suspicious {
+  background-color: #fff8c5 !important;
+  border-bottom: 2px solid #9a6700 !important;
+  border-radius: 2px;
+}
+
+.phishguard-link-dangerous {
+  background-color: #ffcecb !important;
+  border-bottom: 2px solid #cf222e !important;
+  border-radius: 2px;
+  font-weight: 700;
+}

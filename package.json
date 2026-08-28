@@ -5,6 +5,7 @@
   "description": "Client-side phishing email detector extension",
   "scripts": {
     "build": "node esbuild.config.js",
+    "build:firefox": "node firefox-build.js",
     "watch": "node esbuild.config.js --watch"
   },
   "devDependencies": {
