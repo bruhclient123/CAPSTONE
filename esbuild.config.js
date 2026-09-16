@@ -1,13 +1,16 @@
 const esbuild = require("esbuild");
+const path = require("path");
 
 const watch = process.argv.includes("--watch");
 
-const entryPoints = ["src/content.ts", "src/background.ts", "src/popup.ts"];
+const entryPoints = ["src/content.ts", "src/background.ts", "src/popup.ts"].map((entry) =>
+  path.join(__dirname, entry)
+);
 
 const options = {
   entryPoints,
   bundle: true,
-  outdir: "dist",
+  outdir: path.join(__dirname, "dist"),
   target: "chrome110",
   format: "iife",
   sourcemap: true,
