@@ -1,3 +1,4 @@
+// CatPhish extension build (TypeScript → dist/). Owner: Abiyag (Frontend).
 const esbuild = require("esbuild");
 const path = require("path");
 
@@ -11,7 +12,8 @@ const options = {
   entryPoints,
   bundle: true,
   outdir: path.join(__dirname, "dist"),
-  target: "chrome110",
+  // Abiyag: one bundle that runs in both Chrome and Firefox.
+  target: ["chrome110", "firefox140"],
   format: "iife",
   sourcemap: true,
   logLevel: "info",

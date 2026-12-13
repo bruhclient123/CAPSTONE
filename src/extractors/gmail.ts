@@ -1,3 +1,9 @@
+// =============================================================================
+// CatPhish extension — reading the open email in Gmail
+// Owner: Abiyag (Frontend)
+// Works with any language: text is read as-is, accents and Chinese included.
+// =============================================================================
+
 import { EmailData, EmailLink } from "../types";
 
 // Gmail's DOM uses unstable, obfuscated class names, but these have been

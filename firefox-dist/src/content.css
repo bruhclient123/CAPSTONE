@@ -1,3 +1,6 @@
+/* CatPhish banner and link colors. Owner: Abiyag (Frontend).
+   Green = safe, yellow = suspicious, red = dangerous; each banner also says it in words. */
+
 .phishguard-banner {
   font-family: system-ui, sans-serif;
   font-size: 14px;

@@ -1,3 +1,10 @@
+// =============================================================================
+// CatPhish extension — background script that calls the CatPhish backend
+// Owner: Jonathan (Backend)
+// Runs as a service worker in Chrome and as a background script in Firefox;
+// the same chrome.* calls work in both browsers.
+// =============================================================================
+
 import { AnalyzeAiMessage, AnalyzeAiResponse } from "./types";
 
 // Update this after deploying (see README § Deploying the backend), and add

@@ -1,3 +1,9 @@
+// =============================================================================
+// CatPhish extension — main content script (read email → ask AI → show result)
+// Owner: Abiyag (Frontend)
+// Sends the email to background.ts (Jonathan), which calls the backend.
+// =============================================================================
+
 import { extractOpenEmail, findOpenMessageBody } from "./extractor";
 import { renderAiLoading, renderAiResult, renderAiError, highlightLinks } from "./highlighter";
 import { AnalyzeAiMessage, AnalyzeAiResponse, EmailData, StoredAnalysis } from "./types";

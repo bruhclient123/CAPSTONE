@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts"
+    "start": "tsx src/server.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "eval:languages": "tsx scripts/multilingual-eval.ts"
   },
   "dependencies": {
     "@google/genai": "^2.19.0",

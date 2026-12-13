@@ -1,0 +1,165 @@
+{
+  "_about": "CatPhish multilingual test emails. Owner: Elhadji (AI/Security). All emails were written by the team for testing; every 'phishing' domain is made up. label 1 = phishing (CatPhish should warn: score 40 or more), label 0 = legitimate (should score under 40).",
+  "emails": [
+    {
+      "id": "en-phish-1",
+      "language": "English",
+      "label": 1,
+      "senderName": "Campus IT Service Desk",
+      "senderEmail": "it-helpdesk@campus-mail-support.net",
+      "subject": "Action required: mailbox storage full",
+      "bodyText": "Dear Student,\n\nYour campus mailbox has reached 98% of its storage limit. To avoid losing incoming mail, verify your account within 24 hours. You will be asked for your student username and password.\n\nCampus IT Service Desk",
+      "links": [{ "text": "Verify my account", "href": "http://campus-mail-support.net/verify" }]
+    },
+    {
+      "id": "en-phish-2",
+      "language": "English",
+      "label": 1,
+      "senderName": "Delivery Team",
+      "senderEmail": "shipping@parcel-track-alerts.com",
+      "subject": "Package on hold: customs fee unpaid",
+      "bodyText": "Hello,\n\nWe tried to deliver your package, but a customs fee of $1.99 is unpaid. Pay within 48 hours with your card or the package will be returned to the sender.\n\nDelivery Team",
+      "links": [{ "text": "Pay now", "href": "http://parcel-track-alerts.com/pay" }]
+    },
+    {
+      "id": "en-legit-1",
+      "language": "English",
+      "label": 0,
+      "senderName": "Prof. Lee",
+      "senderEmail": "prof.lee@hunter.cuny.edu",
+      "subject": "Office hours moved",
+      "bodyText": "Hi everyone,\n\nThis week's office hours move to Thursday, 3-4 PM, in room 4B. No action needed.\n\nProf. Lee",
+      "links": []
+    },
+    {
+      "id": "es-phish-1",
+      "language": "Spanish",
+      "label": 1,
+      "senderName": "Departamento de Seguridad",
+      "senderEmail": "soporte@banco-seguridad-alerta.com",
+      "subject": "Su cuenta ha sido suspendida",
+      "bodyText": "Estimado cliente:\n\nDetectamos actividad inusual en su cuenta. Para evitar el bloqueo definitivo, verifique su identidad en las próximas 24 horas e ingrese su usuario y contraseña en el siguiente enlace.\n\nAtentamente,\nDepartamento de Seguridad",
+      "links": [{ "text": "Verificar mi cuenta", "href": "http://banco-seguridad-alerta.com/verificar" }]
+    },
+    {
+      "id": "es-phish-2",
+      "language": "Spanish",
+      "label": 1,
+      "senderName": "Premios Ganadores",
+      "senderEmail": "premios@premios-ganadores.info",
+      "subject": "¡Felicidades! Ganó una tarjeta de regalo de $500",
+      "bodyText": "¡Felicidades!\n\nUsted fue seleccionado para recibir una tarjeta de regalo de $500. Para reclamar su premio, pague una tarifa de envío de $2.99 con su tarjeta de crédito antes de la medianoche.\n\nEquipo de Premios",
+      "links": [{ "text": "Reclamar mi premio", "href": "http://premios-ganadores.info/reclamar" }]
+    },
+    {
+      "id": "es-legit-1",
+      "language": "Spanish",
+      "label": 0,
+      "senderName": "María López",
+      "senderEmail": "maria.lopez@hunter.cuny.edu",
+      "subject": "Recordatorio: reunión del club de español",
+      "bodyText": "Hola a todos:\n\nLes recuerdo que la reunión del club de español será el jueves a las 5 p. m. en la sala 615 de Hunter West. Traigan sus ideas para el evento de diciembre.\n\n¡Nos vemos!\nMaría",
+      "links": []
+    },
+    {
+      "id": "fr-phish-1",
+      "language": "French",
+      "label": 1,
+      "senderName": "Service Livraison",
+      "senderEmail": "livraison@colis-suivi-express.info",
+      "subject": "Votre colis est en attente",
+      "bodyText": "Bonjour,\n\nVotre colis n'a pas pu être livré car des frais de douane de 1,99 € n'ont pas été payés. Réglez-les dans les 48 heures avec votre carte bancaire, sinon le colis sera renvoyé.\n\nService Livraison",
+      "links": [{ "text": "Payer maintenant", "href": "http://colis-suivi-express.info/paiement" }]
+    },
+    {
+      "id": "fr-phish-2",
+      "language": "French",
+      "label": 1,
+      "senderName": "Administrateur Microsoft 365",
+      "senderEmail": "admin@m365-renouvellement.net",
+      "subject": "Action requise : votre mot de passe expire aujourd'hui",
+      "bodyText": "Votre mot de passe expire aujourd'hui. Pour garder l'accès à vos e-mails, confirmez votre identifiant et votre mot de passe actuel. Sans action de votre part, votre compte sera supprimé.\n\nL'équipe d'administration",
+      "links": [{ "text": "Se connecter", "href": "http://m365-renouvellement.net/connexion" }]
+    },
+    {
+      "id": "fr-legit-1",
+      "language": "French",
+      "label": 0,
+      "senderName": "Claire Martin",
+      "senderEmail": "claire.martin@hunter.cuny.edu",
+      "subject": "Compte rendu de la réunion de mardi",
+      "bodyText": "Bonjour à tous,\n\nVoici le compte rendu de notre réunion de mardi. Prochaine réunion : jeudi à 14 h, même salle. Merci de m'envoyer vos remarques avant mercredi.\n\nBonne journée,\nClaire",
+      "links": []
+    },
+    {
+      "id": "pt-phish-1",
+      "language": "Portuguese",
+      "label": 1,
+      "senderName": "Atendimento ao Cliente",
+      "senderEmail": "atendimento@banco-atualizacao.com",
+      "subject": "Seu cartão foi bloqueado",
+      "bodyText": "Prezado cliente,\n\nSeu cartão foi bloqueado por motivos de segurança. Para desbloquear, confirme os dados do cartão e a sua senha no link abaixo em até 12 horas.\n\nAtendimento ao Cliente",
+      "links": [{ "text": "Desbloquear cartão", "href": "http://banco-atualizacao.com/desbloquear" }]
+    },
+    {
+      "id": "pt-legit-1",
+      "language": "Portuguese",
+      "label": 0,
+      "senderName": "Biblioteca",
+      "senderEmail": "biblioteca@hunter.cuny.edu",
+      "subject": "Horário da biblioteca nas férias",
+      "bodyText": "Olá,\n\nDurante as férias de inverno, a biblioteca abrirá das 10h às 18h, de segunda a sexta-feira. Nenhuma ação é necessária.\n\nBons estudos!",
+      "links": []
+    },
+    {
+      "id": "it-phish-1",
+      "language": "Italian",
+      "label": 1,
+      "senderName": "Ufficio Premi",
+      "senderEmail": "premi@vincitore-premio.info",
+      "subject": "Hai vinto un iPhone 16!",
+      "bodyText": "Congratulazioni!\n\nSei stato selezionato per ricevere un iPhone 16. Paga solo 1 € di spedizione con la tua carta entro oggi per ricevere il premio.\n\nUfficio Premi",
+      "links": [{ "text": "Ritira il premio", "href": "http://vincitore-premio.info/ritira" }]
+    },
+    {
+      "id": "it-legit-1",
+      "language": "Italian",
+      "label": 0,
+      "senderName": "Prof. Rossi",
+      "senderEmail": "prof.rossi@hunter.cuny.edu",
+      "subject": "Orario di ricevimento",
+      "bodyText": "Buongiorno a tutti,\n\nquesta settimana il ricevimento si terrà giovedì dalle 15 alle 16 nell'aula 512. Nessuna azione richiesta.\n\nProf. Rossi",
+      "links": []
+    },
+    {
+      "id": "zh-phish-1",
+      "language": "Chinese",
+      "label": 1,
+      "senderName": "IT服务中心",
+      "senderEmail": "it-support@mail-verify-center.com",
+      "subject": "【紧急】您的邮箱即将停用",
+      "bodyText": "尊敬的用户：\n\n系统检测到您的邮箱存储空间已满，账户将在24小时内停用。请立即点击下方链接，输入您的用户名和密码进行验证。如未及时处理，您的所有邮件将被删除。\n\nIT服务中心",
+      "links": [{ "text": "立即验证", "href": "http://mail-verify-center.com/login" }]
+    },
+    {
+      "id": "zh-phish-2",
+      "language": "Chinese",
+      "label": 1,
+      "senderName": "退税服务中心",
+      "senderEmail": "service@tax-refund-cn.info",
+      "subject": "恭喜您获得一笔退税",
+      "bodyText": "您好！\n\n您有一笔 3,200 元的退税待领取。请在今天内点击链接，填写银行卡号和短信验证码完成领取。逾期将视为自动放弃。\n\n退税服务中心",
+      "links": [{ "text": "领取退税", "href": "http://tax-refund-cn.info/claim" }]
+    },
+    {
+      "id": "zh-legit-1",
+      "language": "Chinese",
+      "label": 0,
+      "senderName": "王老师",
+      "senderEmail": "wang.li@hunter.cuny.edu",
+      "subject": "本周五组会时间调整",
+      "bodyText": "各位同学好：\n\n本周五的组会改到下午三点，地点不变，在 HW 615 教室。请提前准备好上周的进展汇报。不需要回复。\n\n谢谢！\n王老师",
+      "links": []
+    }
+  ]
+}

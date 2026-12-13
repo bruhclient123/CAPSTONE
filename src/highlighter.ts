@@ -1,3 +1,9 @@
+// =============================================================================
+// CatPhish extension — warning banner and per-link highlights
+// Owner: Abiyag (Frontend)
+// The colors match the labels on purpose: every color always comes with text.
+// =============================================================================
+
 import { AiAnalysis, FlaggedLink } from "./types";
 
 const BANNER_ID = "phishguard-banner";
@@ -28,6 +34,12 @@ function getOrCreateBanner(bodyEl: HTMLElement): HTMLElement {
   return banner;
 }
 
+// Abiyag: shows which language Gemini read the email in, e.g. " · Spanish".
+export function languageNote(language: string | undefined): string {
+  if (!language || language === "Unknown") return "";
+  return ` · ${language}`;
+}
+
 export function renderAiLoading(bodyEl: HTMLElement): void {
   const banner = getOrCreateBanner(bodyEl);
   banner.className = "phishguard-banner phishguard-loading";
@@ -41,11 +53,14 @@ export function renderAiResult(bodyEl: HTMLElement, result: AiAnalysis): void {
 
   const header = document.createElement("div");
   header.className = "phishguard-header";
-  header.textContent = `${VERDICT_LABEL[result.verdict]} — AI risk score ${result.score}/100`;
+  header.textContent = `${VERDICT_LABEL[result.verdict]} — AI risk score ${result.score}/100${languageNote(result.language)}`;
   banner.appendChild(header);
 
+  // Abiyag: Gemini writes the explanation in the email's own language, so let
+  // the browser pick the text direction (right-to-left languages included).
   const explanation = document.createElement("div");
   explanation.className = "phishguard-explanation";
+  explanation.dir = "auto";
   explanation.textContent = result.explanation;
   banner.appendChild(explanation);
 }
