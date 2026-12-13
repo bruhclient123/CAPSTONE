@@ -59,6 +59,43 @@ after idling can take ~30s to wake up — expected, not a bug.
    `outlook.live.com` / `outlook.office365.com` / `outlook.cloud.microsoft`)
    and open any email
 
+## Load in Firefox
+
+1. Build the Firefox copy: `npm run build:firefox` (makes `firefox-dist/`;
+   a built copy is already in the repo)
+2. Go to `about:debugging#/runtime/this-firefox`
+3. Click "Load Temporary Add-on…" and pick `firefox-dist/manifest.json`
+4. Start the backend as above and open Gmail or Outlook Web
+
+Firefox 140 or newer is needed. The Firefox package is generated from the
+Chrome `manifest.json` by `firefox-build.js` (Manifest V2, a background
+script instead of a service worker, and the data-sharing notice Firefox
+requires). It passes `npx web-ext lint --source-dir firefox-dist` with no
+errors or warnings. A temporary add-on stays loaded until Firefox restarts.
+
+## Languages
+
+CatPhish works on emails in any language, not only English. Gemini reads the
+email in its own language, judges it by the same rules for every language,
+writes the explanation in that language, and reports which language it was
+(shown in the banner and popup, e.g. "· Spanish").
+
+Test emails in English, Spanish, French, Portuguese, Italian and Chinese
+(Mandarin) are in `backend/tests/fixtures/multilingual-emails.json`: phishing
+and legitimate examples for each language.
+
+## Tests
+
+| Command | What it checks | Needs an API key? |
+|---|---|---|
+| `npm test` (project folder) | Gmail/Outlook reading in Spanish, French and Chinese; banner and popup; Firefox manifest | No |
+| `cd backend && npm test` | Prompt and answer checks; every test email through the API (Gemini faked); error handling | No |
+| `cd backend && npm run eval:languages` | Sends all 16 test emails to the real Gemini API and prints a table per language | Yes (`backend/.env`) |
+
+The live check counts a phishing email as caught at a score of 40 or more,
+and a legitimate one as correct below 40. Add `-- results.json` to save the
+results.
+
 ## What it does
 
 - Extracts sender, subject, body, and links from the open email and sends
@@ -82,8 +119,27 @@ after idling can take ~30s to wake up — expected, not a bug.
   watches for SPA navigation via `MutationObserver`
 - `src/background.ts` — service worker; proxies the AI request to the backend
 - `src/popup.ts` / `popup.html` — toolbar popup showing the last analysis
-- `backend/src/server.ts` — single-endpoint Express server that calls the
-  Gemini API and returns the structured verdict + per-link classifications
+- `backend/src/analysis.ts` — the Gemini prompt (multilingual rules), answer
+  format and answer checks
+- `backend/src/gemini.ts` — calls Gemini with retries and model fallback
+- `backend/src/app.ts` — the `POST /analyze` endpoint and error handling
+- `backend/src/server.ts` — starts the server
+- `backend/tests/`, `tests/` — automated tests; `backend/scripts/` — live check
+- `firefox-build.js` — builds the Firefox package into `firefox-dist/`
+
+## Team and ownership
+
+Each source file starts with a comment naming its owner, following the roles
+in our project proposal. `Elhadji:` / `Abiyag:` / `Jonathan:` comments inside
+a file mark the parts each person added. (`manifest.json` is JSON and can't
+hold comments, so it is listed here.)
+
+| Person | Role | Files |
+|---|---|---|
+| Elhadji | AI / Security | `backend/src/analysis.ts` (prompt, scoring rules, multilingual rules), `backend/tests/analysis.test.ts`, test emails, `backend/scripts/multilingual-eval.ts`, privacy note |
+| Abiyag | Frontend | `src/extractors/*`, `src/extractor.ts`, `src/content.ts`, `src/highlighter.ts`, `src/popup.ts`, `popup.html`, `src/content.css`, `esbuild.config.js`, `firefox-build.js`, `manifest.json`, `tests/extension.test.ts` |
+| Jonathan | Backend | `backend/src/server.ts`, `backend/src/app.ts`, `backend/src/gemini.ts`, `src/background.ts`, `render.yaml`, `backend/tests/app.test.ts` |
+| Shared | | `src/types.ts` (the data passed between extension and backend) |
 
 ## Notes / known limits
 
@@ -101,6 +157,9 @@ after idling can take ~30s to wake up — expected, not a bug.
 - CORS is wide open and there's no auth in front of the backend — fine for a
   scoped demo deployment you control and can take down afterward, but don't
   leave it running publicly long-term without adding rate-limiting/auth.
+- Privacy: the sender, subject, text and links of each email you open are
+  sent to Google Gemini through the backend. The popup says this too. A
+  "safe" result is not a guarantee.
 - Gemini's free tier has a small daily request quota per model. The backend
   retries transient errors and falls back from `gemini-flash-latest` to
   `gemini-flash-lite-latest` (a separate quota pool) automatically.
