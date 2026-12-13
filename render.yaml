@@ -1,3 +1,5 @@
+# CatPhish backend hosting on Render. Owner: Jonathan (Backend).
+# The Gemini key is entered in Render as a secret, never stored in this repo.
 services:
   - type: web
     name: catphish-backend
