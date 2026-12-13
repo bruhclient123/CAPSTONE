@@ -79,7 +79,7 @@
     const match = headerText.match(EMAIL_REGEX);
     if (match) {
       const before = headerText.slice(Math.max(0, match.index - 80), match.index);
-      const nameMatch = before.match(/([A-Za-z][\w .,'-]{1,60})\s*<\s*$/);
+      const nameMatch = before.match(new RegExp("(\\p{L}[\\p{L}\\p{M}\\d .,'\u2019-]{0,60})\\s*<\\s*$", "u"));
       return { name: name ?? (nameMatch ? nameMatch[1].trim() : match[0]), email: match[0] };
     }
     if (name) return { name, email: "" };
@@ -167,6 +167,10 @@
     }
     return banner;
   }
+  function languageNote(language) {
+    if (!language || language === "Unknown") return "";
+    return ` \xB7 ${language}`;
+  }
   function renderAiLoading(bodyEl) {
     const banner = getOrCreateBanner(bodyEl);
     banner.className = "phishguard-banner phishguard-loading";
@@ -178,10 +182,11 @@
     banner.innerHTML = "";
     const header = document.createElement("div");
     header.className = "phishguard-header";
-    header.textContent = `${VERDICT_LABEL[result.verdict]} \u2014 AI risk score ${result.score}/100`;
+    header.textContent = `${VERDICT_LABEL[result.verdict]} \u2014 AI risk score ${result.score}/100${languageNote(result.language)}`;
     banner.appendChild(header);
     const explanation = document.createElement("div");
     explanation.className = "phishguard-explanation";
+    explanation.dir = "auto";
     explanation.textContent = result.explanation;
     banner.appendChild(explanation);
   }

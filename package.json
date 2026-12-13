@@ -5,12 +5,16 @@
   "description": "Client-side phishing email detector extension",
   "scripts": {
     "build": "node esbuild.config.js",
-    "build:firefox": "node firefox-build.js",
-    "watch": "node esbuild.config.js --watch"
+    "build:firefox": "node esbuild.config.js && node firefox-build.js",
+    "watch": "node esbuild.config.js --watch",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "@types/jsdom": "^30.0.0",
     "esbuild": "^0.23.0",
-    "typescript": "^5.5.0",
-    "@types/chrome": "^0.0.270"
+    "jsdom": "^31.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.5.0"
   }
 }
