@@ -1,33 +1,48 @@
 "use strict";
 (() => {
   // src/popup.ts
-  function render(result) {
-    const el = document.getElementById("content");
-    if (!el) return;
+  var VERDICT_LABEL = {
+    safe: "\u2713 Looks safe",
+    suspicious: "\u26A0 Suspicious",
+    dangerous: "\u26D4 Likely phishing"
+  };
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== void 0) node.textContent = text;
+    return node;
+  }
+  function render(container, result) {
+    container.replaceChildren();
     if (!result) {
-      el.innerHTML = '<p class="empty">Open an email in Gmail to see its AI risk analysis.</p>';
+      container.append(el("p", "empty", "Open an email in Gmail or Outlook to see its AI risk analysis."));
       return;
     }
-    const verdictLabel = {
-      safe: "\u2713 Looks safe",
-      suspicious: "\u26A0 Suspicious",
-      dangerous: "\u26D4 Likely phishing"
-    }[result.verdict];
-    const linksHtml = result.flaggedLinks.length ? `<ul>${result.flaggedLinks.map((f) => `<li class="link-${f.verdict}">${escapeHtml(f.href)}</li>`).join("")}</ul>` : '<p class="empty">No links in this email.</p>';
-    el.innerHTML = `
-    <div class="verdict ${result.verdict}">${verdictLabel} \u2014 ${result.score}/100</div>
-    <div class="meta">${escapeHtml(result.senderEmail)}<br/>${escapeHtml(result.subject)}</div>
-    <p class="explanation">${escapeHtml(result.explanation)}</p>
-    ${linksHtml}
-  `;
+    container.append(el("div", `verdict ${result.verdict}`, `${VERDICT_LABEL[result.verdict]} \u2014 ${result.score}/100`));
+    if (result.language && result.language !== "Unknown") {
+      container.append(el("div", "meta", `Language: ${result.language}`));
+    }
+    const meta = el("div", "meta");
+    meta.append(result.senderEmail, document.createElement("br"), result.subject);
+    container.append(meta);
+    const explanation = el("p", "explanation", result.explanation);
+    explanation.dir = "auto";
+    container.append(explanation);
+    if (result.flaggedLinks.length) {
+      const list = el("ul", "");
+      for (const link of result.flaggedLinks) {
+        list.append(el("li", `link-${link.verdict}`, link.href));
+      }
+      container.append(list);
+    } else {
+      container.append(el("p", "empty", "No links in this email."));
+    }
   }
-  function escapeHtml(input) {
-    const div = document.createElement("div");
-    div.textContent = input;
-    return div.innerHTML;
+  if (typeof chrome !== "undefined" && chrome.storage) {
+    chrome.storage.local.get("lastResult", (data) => {
+      const container = document.getElementById("content");
+      if (container) render(container, data.lastResult);
+    });
   }
-  chrome.storage.local.get("lastResult", (data) => {
-    render(data.lastResult);
-  });
 })();
 //# sourceMappingURL=popup.js.map

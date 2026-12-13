@@ -1,3 +1,8 @@
+// =============================================================================
+// CatPhish extension — picks the Gmail or Outlook reader for this page
+// Owner: Abiyag (Frontend)
+// =============================================================================
+
 import { EmailData } from "./types";
 import { findGmailBody, extractGmailEmail } from "./extractors/gmail";
 import { findOutlookBody, extractOutlookEmail } from "./extractors/outlook";

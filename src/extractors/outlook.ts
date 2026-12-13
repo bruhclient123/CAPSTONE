@@ -1,3 +1,8 @@
+// =============================================================================
+// CatPhish extension — reading the open email in Outlook Web
+// Owner: Abiyag (Frontend)
+// =============================================================================
+
 import { EmailData, EmailLink } from "../types";
 
 // Outlook Web (outlook.office.com / outlook.live.com / outlook.office365.com)
@@ -76,7 +81,9 @@ function findSenderInfo(bodyEl: HTMLElement): { name: string; email: string } | 
   const match = headerText.match(EMAIL_REGEX);
   if (match) {
     const before = headerText.slice(Math.max(0, match.index! - 80), match.index);
-    const nameMatch = before.match(/([A-Za-z][\w .,'-]{1,60})\s*<\s*$/);
+    // Abiyag: \p{L} matches letters in every alphabet, so names like
+    // "José Martínez" or "王伟" are read correctly, not only English names.
+    const nameMatch = before.match(/(\p{L}[\p{L}\p{M}\d .,'’-]{0,60})\s*<\s*$/u);
     return { name: name ?? (nameMatch ? nameMatch[1].trim() : match[0]), email: match[0] };
   }
 
